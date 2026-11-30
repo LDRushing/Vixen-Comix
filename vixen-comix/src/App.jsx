@@ -12,6 +12,7 @@ import ComicTOC from "./ComicTOC";
 import Prints from "./Prints";
 import Film from "./Film";
 import Contact from "./Contact";
+import Privacy from "./Privacy";
 import Reader from "./pages/Reader";
 import Login from "./pages/Login";
 import ResetPassword from "./pages/ResetPassword";
@@ -73,6 +74,7 @@ function App() {
               <Route path="/prints" element={<Prints />} />
               <Route path="/film" element={<Film />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </main>
@@ -88,7 +90,9 @@ function App() {
                 <a href="https://twitter.com/vixencomix" target="_blank" rel="noreferrer"><SiX size={30} /></a>
                 <a href="https://instagram.com/vixencomix816" target="_blank" rel="noreferrer"><SiInstagram size={35} /></a>
               </div>
-              <p className="copyright-text">© 2026 Vixen Comix</p>
+              <p className="copyright-text">
+                © 2026 Vixen Comix · <Link to="/privacy">Privacy</Link>
+              </p>
             </div>
           </footer>
         </div>
