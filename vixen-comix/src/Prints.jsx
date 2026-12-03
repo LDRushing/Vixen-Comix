@@ -8,14 +8,19 @@ export default function Prints() {
       image: "https://64.media.tumblr.com/8af62a01767a5aebfb90bc125e7f0df0/9d59f92447e2c115-a7/s1280x1920/ab001d2a6aed9edf36d42254a3f8675318f44796.jpg"
     },
     {
-      title: "Vixen Portrait",
-      description: "A stylized portrait study of the Vixen Comix heroine in vibrant color.",
-      image: "/prints/vixen-portrait.jpg"
+      title: "Solitaire",
+      description: "Inspired by 'Solitaire' by Marina and the Diamonds, here we see Eirian Glas Dragone, Queen of the Fae Animals.",
+      image: "https://64.media.tumblr.com/783bb62f19f584610f00b796e6be16e1/157c0b11a5a0e3b2-20/s1280x1920/e897e4735f3609fc629f3660d9f6116fb240c54c.jpg"
     },
     {
-      title: "Vale of Wales Landscape",
-      description: "The Welsh Otherworld rendered as a cinematic landscape scene.",
-      image: "/prints/vale-of-wales-landscape.jpg"
+      title: "Fifth Anniverdary Print",
+      description: "The official print to commemorate the fifth anniversary of The Vale of Wales.",
+      image: "https://64.media.tumblr.com/4053c31669414ec279683563687af345/157c0b11a5a0e3b2-7e/s1280x1920/53b7fc4536d96d34c89ea390180acad6d440b9de.png"
+    },
+    {
+      title: "Elen of the Ways",
+      description: "Inspired by Queen Elen from the Mabinogion, Elen of the Ways is the paver of roads and a supporting character in The Vale of Wales.",
+      image: "https://64.media.tumblr.com/9ac8bcd63da5c7f089431e7dda6b73f3/157c0b11a5a0e3b2-94/s1280x1920/ea5072e4b101dec914187176c9e580e2dc28ac1e.jpg"
     }
   ];
   const isComingSoon = prints.length === 0;

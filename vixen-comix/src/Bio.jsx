@@ -14,7 +14,7 @@ export default function Bio() {
         <div className="bio-text">
           <p className="indented-paragraph">
             Vixen Comix is a small comics handle started by art hobbyist, Lucy Rushing. 
-            Currently working out of Fort Worth, TX, Lucy creates comics inspired by 
+            Currently working out of Dallas, TX, Lucy creates comics inspired by 
             classic Disney, Don Bluth, and her Christian upbringing. Her work often 
             explores themes of faith and perseverance through a mystical, hand-drawn lens.
           </p>
