@@ -1,16 +1,18 @@
 import React from "react"; 
 import { useState } from "react";
 import { toast } from "react-toastify"; 
-import { sendContactForm } from "./lib/contactApi.js";
+import { contactErrorMessage, resolveContactEndpoint, sendContactForm } from "./lib/contactApi.js";
 
-// Where the form is sent. Unset means the form is not connected yet (see README).
-const CONTACT_API_URL = (import.meta.env.VITE_CONTACT_API_URL || "").trim();
+// Where the form is sent: /contact.php on this site unless VITE_CONTACT_API_URL says otherwise.
+// Setting VITE_CONTACT_API_URL to nothing switches the form off (see README).
+const CONTACT_API_URL = resolveContactEndpoint(import.meta.env.VITE_CONTACT_API_URL);
 
 export default function Contact() {
   const [form, setForm] = useState({
     name: "",
     email: "", 
     message: "",
+    website: "", // hidden trap field: people never fill it in, bots often do
   }); 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,10 +23,10 @@ export default function Contact() {
     try {
       await sendContactForm(CONTACT_API_URL, form);
       toast.success("Message sent successfully!");
-      setForm({ name: "", email: "", message: "" }); // Clear form
+      setForm({ name: "", email: "", message: "", website: "" }); // Clear form
     } catch (err) {
       console.error("Contact form failed", err);
-      toast.error("Failed to send message. Please try again.");
+      toast.error(contactErrorMessage(err));
     }
   };
   return (
@@ -36,6 +38,20 @@ export default function Contact() {
         </div>
       ) : (
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        {/* Hidden trap field for spam bots. Real visitors never see or fill it in. */}
+        <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
+          <label>
+            Leave this field empty
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.website}
+              onChange={handleChange}
+            />
+          </label>
+        </div>
         {/* Name Input */}
         <input
           type="text"

@@ -73,7 +73,7 @@ When you only add pages, you can skip the build: upload the new images and `comi
 ## Notes
 
 - Styling is plain CSS: `src/App.css` (the original design) and `src/hub.css` (comics pages). Tailwind is not used; classes such as `container mx-auto` in older pages do nothing.
-- The Contact form only appears when `VITE_CONTACT_API_URL` points at a service that accepts the form data. Until then the page shows a short notice.
+- The Contact form posts to `public/contact.php`, a small PHP script that runs on the IONOS hosting and emails each message to faeriecongress@vixencomix.art. It needs no password. It limits each visitor to 5 messages an hour and ignores messages that fill in a hidden trap field. It only works on the live site (PHP does not run in `npm run dev`). To switch the form off, set `VITE_CONTACT_API_URL=` (empty) in `.env`.
 - Reader accounts (saving your reading spot) use Supabase. Setting that up is the next section of this README.
 - Link previews: the page title, description and image used when someone shares a link on Discord, X or Tumblr are the same for every page (they are set once in `index.html`). Previews that show the specific comic or page would need each page prerendered. That is a possible later step; say if you want it.
 - The comic images, `comics.json` and everything else in `dist/` are public. Only the Supabase Project URL and the publishable key (see below) ever go into the site.
@@ -199,6 +199,6 @@ Putting `VITE_USE_MOCK_SUPABASE=true` in `.env` and running `npm run dev` swaps 
 
 ### Open points
 
-- **Contact form**: it still has nowhere to send messages (the old backend is gone). It needs a small service or form provider; until `VITE_CONTACT_API_URL` is set the page shows a notice.
+- **Contact form**: uses `public/contact.php` on IONOS (see above). Upload `contact.php` from `dist/` with the rest of the site, then send yourself a test message.
 - **Link previews** are the same for every page (see Notes above).
 - **Figma**: when your Figma designs are available again, send screenshots and the page styling can be matched to them.

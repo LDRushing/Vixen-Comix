@@ -61,6 +61,15 @@ export default function Privacy() {
           Clearing your browser data signs you out.
         </p>
 
+        <h3 className="hub-panel-title">The Contact form</h3>
+        <p>
+          The Contact form does not need an account. The name, email address and message you
+          type are emailed to {CONTACT_EMAIL} so we can reply, and they are kept in that
+          mailbox, not on the website. To stop one visitor from sending a flood of messages,
+          the server briefly keeps a scrambled code made from your network address, for about
+          an hour.
+        </p>
+
         <h3 className="hub-panel-title">Deleting your data</h3>
         <p>
           To delete your account along with your saved spots and reading history, or to ask
