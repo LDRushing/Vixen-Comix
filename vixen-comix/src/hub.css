@@ -284,6 +284,16 @@
   min-width: 160px;
 }
 
+/* ---- Home main picture: sized so the whole image shows without scrolling ---- */
+.home-main-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(52vh, 480px);
+  margin: 0 auto;
+}
+
 /* ---- Prints ---- */
 .prints-grid {
   display: grid;
