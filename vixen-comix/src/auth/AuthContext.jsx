@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabase, authAvailable } from "../lib/supabaseClient.js";
+import { MIN_PASSWORD_LENGTH, passwordProblem as findPasswordProblem } from "../lib/passwordRules.js";
 
-export const MIN_PASSWORD_LENGTH = 8;
+export { MIN_PASSWORD_LENGTH };
 
 const UNAVAILABLE = "Sign-in is unavailable right now.";
 
@@ -32,10 +33,7 @@ async function attempt(action) {
 }
 
 function checkPassword(password) {
-  if (typeof password !== "string" || password.length < MIN_PASSWORD_LENGTH) {
-    return `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`;
-  }
-  return null;
+  return findPasswordProblem(password);
 }
 
 export function AuthProvider({ children }) {

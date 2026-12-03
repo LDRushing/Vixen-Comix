@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { MIN_PASSWORD_LENGTH, useAuth } from "../auth/AuthContext.jsx";
+import { PASSWORD_RULES_TEXT } from "../lib/passwordRules.js";
 import { safeNextPath } from "../lib/nav.js";
 
 const NEXT_KEY = "vc.next";
@@ -140,7 +141,7 @@ export default function Login({ mode = "login" }) {
             />
           </label>
           <label className="auth-field">
-            <span>Password (at least {MIN_PASSWORD_LENGTH} characters)</span>
+            <span>Password</span>
             <input
               type="password"
               name="password"
@@ -150,6 +151,7 @@ export default function Login({ mode = "login" }) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
+            {isRegister && <small className="auth-hint">{PASSWORD_RULES_TEXT}</small>}
           </label>
 
           {error && (

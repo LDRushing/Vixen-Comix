@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MIN_PASSWORD_LENGTH, useAuth } from "../auth/AuthContext.jsx";
+import { PASSWORD_RULES_TEXT } from "../lib/passwordRules.js";
 
 // Opened from the link in the "reset your password" email. That link signs the
 // reader in for a moment so they can choose a new password here.
@@ -67,7 +68,7 @@ export default function ResetPassword() {
     body = (
       <form onSubmit={handleSubmit} className="auth-form" noValidate>
         <label className="auth-field">
-          <span>New password (at least {MIN_PASSWORD_LENGTH} characters)</span>
+          <span>New password</span>
           <input
             type="password"
             name="new-password"
@@ -77,6 +78,7 @@ export default function ResetPassword() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
+          <small className="auth-hint">{PASSWORD_RULES_TEXT}</small>
         </label>
         <label className="auth-field">
           <span>Repeat the new password</span>
