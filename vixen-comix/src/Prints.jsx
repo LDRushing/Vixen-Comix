@@ -13,7 +13,7 @@ export default function Prints() {
       image: "https://64.media.tumblr.com/783bb62f19f584610f00b796e6be16e1/157c0b11a5a0e3b2-20/s1280x1920/e897e4735f3609fc629f3660d9f6116fb240c54c.jpg"
     },
     {
-      title: "Fifth Anniverdary Print",
+      title: "Fifth Anniversary Print",
       description: "The official print to commemorate the fifth anniversary of The Vale of Wales.",
       image: "https://64.media.tumblr.com/4053c31669414ec279683563687af345/157c0b11a5a0e3b2-7e/s1280x1920/53b7fc4536d96d34c89ea390180acad6d440b9de.png"
     },
