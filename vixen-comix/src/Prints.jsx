@@ -21,6 +21,11 @@ export default function Prints() {
       title: "Elen of the Ways",
       description: "Inspired by Queen Elen from the Mabinogion, Elen of the Ways is the paver of roads and a supporting character in The Vale of Wales.",
       image: "https://64.media.tumblr.com/9ac8bcd63da5c7f089431e7dda6b73f3/157c0b11a5a0e3b2-94/s1280x1920/ea5072e4b101dec914187176c9e580e2dc28ac1e.jpg"
+    },
+    {
+      title: "Mabb and Little Amanda",
+      description: "A piece I made my workplace's art show in 2023, with my Faerie Queen Mabb and our little heroine.",
+      image: "https://64.media.tumblr.com/cc40dec319046be277b014e94f1a5eb5/157c0b11a5a0e3b2-d3/s1280x1920/909d13545bc83c7da6ef8698a2e9d5a289b736ea.jpg"
     }
   ];
   const isComingSoon = prints.length === 0;

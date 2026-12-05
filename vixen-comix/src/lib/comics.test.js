@@ -84,7 +84,7 @@ test('normalizeCatalog only keeps http(s) external links', () => {
 test('Vale of Wales has the expected chapters and page counts', () => {
   assert.equal(findChapter(vale, 'prologue').pages.length, 7)
   assert.equal(findChapter(vale, 'chapter-1').pages.length, 20)
-  assert.equal(findChapter(vale, 'chapter-2').pages.length, 6)
+  assert.equal(findChapter(vale, 'chapter-2').pages.length, 22)
   assert.equal(findChapter(vale, 'chapter-3').pages.length, 0)
   assert.equal(findChapter(vale, 'epilogue').pages.length, 0)
   assert.equal(vale.chapters.length, 32)
@@ -130,8 +130,8 @@ test('getPrevNext crosses from the prologue into chapter 1 and back', () => {
 test('getPrevNext: first page has no prev, end of chapter 2 has no next', () => {
   assert.equal(getPrevNext(vale, 'prologue', 1).prev, null)
   assert.deepEqual(getPrevNext(vale, 'chapter-1', 20).next, { chapterSlug: 'chapter-2', pageNum: 1 })
-  assert.equal(getPrevNext(vale, 'chapter-2', 6).next, null)
-  assert.deepEqual(getPrevNext(vale, 'chapter-2', 6).prev, { chapterSlug: 'chapter-2', pageNum: 5 })
+  assert.equal(getPrevNext(vale, 'chapter-2', 22).next, null)
+  assert.deepEqual(getPrevNext(vale, 'chapter-2', 22).prev, { chapterSlug: 'chapter-2', pageNum: 21 })
 })
 
 test('getPrevNext skips chapters that have no pages', () => {
