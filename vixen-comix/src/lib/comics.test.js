@@ -85,7 +85,8 @@ test('Vale of Wales has the expected chapters and page counts', () => {
   assert.equal(findChapter(vale, 'prologue').pages.length, 7)
   assert.equal(findChapter(vale, 'chapter-1').pages.length, 20)
   assert.equal(findChapter(vale, 'chapter-2').pages.length, 22)
-  assert.equal(findChapter(vale, 'chapter-3').pages.length, 0)
+  assert.equal(findChapter(vale, 'chapter-3').pages.length, 47)
+  assert.equal(findChapter(vale, 'chapter-4').pages.length, 0)
   assert.equal(findChapter(vale, 'epilogue').pages.length, 0)
   assert.equal(vale.chapters.length, 32)
 })
@@ -97,8 +98,8 @@ test('getPage respects bounds and unknown chapters', () => {
   assert.equal(getPage(vale, 'chapter-1', 21), null)
   assert.equal(getPage(vale, 'chapter-1', 0), null)
   assert.equal(getPage(vale, 'chapter-1', 1.5), null)
-  assert.equal(getPage(vale, 'chapter-13', 5), null)
-  assert.equal(getPage(vale, 'chapter-3', 1), null)
+  assert.equal(getPage(vale, 'chapter-99', 5), null)
+  assert.equal(getPage(vale, 'chapter-4', 1), null)
   assert.equal(getPage(vale, 'prologue', 1).path, '/vale-of-wales/prologue/page-0.jpg')
   assert.equal(getPage(vale, 'chapter-2', 6).path, '/vale-of-wales/chapter 2/ch 2 pg 5.jpg')
 })
@@ -130,8 +131,10 @@ test('getPrevNext crosses from the prologue into chapter 1 and back', () => {
 test('getPrevNext: first page has no prev, end of chapter 2 has no next', () => {
   assert.equal(getPrevNext(vale, 'prologue', 1).prev, null)
   assert.deepEqual(getPrevNext(vale, 'chapter-1', 20).next, { chapterSlug: 'chapter-2', pageNum: 1 })
-  assert.equal(getPrevNext(vale, 'chapter-2', 22).next, null)
-  assert.deepEqual(getPrevNext(vale, 'chapter-2', 22).prev, { chapterSlug: 'chapter-2', pageNum: 21 })
+  assert.deepEqual(getPrevNext(vale, 'chapter-2', 22).next, { chapterSlug: 'chapter-3', pageNum: 1 })
+  assert.deepEqual(getPrevNext(vale, 'chapter-3', 1).prev, { chapterSlug: 'chapter-2', pageNum: 22 })
+  assert.equal(getPrevNext(vale, 'chapter-3', 47).next, null)
+  assert.deepEqual(getPrevNext(vale, 'chapter-3', 47).prev, { chapterSlug: 'chapter-3', pageNum: 46 })
 })
 
 test('getPrevNext skips chapters that have no pages', () => {
@@ -154,7 +157,7 @@ test('coming-soon comics have no first page; ongoing comics start at the prologu
   assert.equal(firstPagePath(findComic(catalog, 'the-war-dolls')), null)
   assert.equal(firstPagePath(vale), '/vale-of-wales/prologue/page-1')
   assert.equal(firstPagePath(vale, 'chapter-2'), '/vale-of-wales/chapter-2/page-1')
-  assert.equal(firstPagePath(vale, 'chapter-3'), null)
+  assert.equal(firstPagePath(vale, 'chapter-4'), null)
   assert.equal(firstPagePath(vale, 'nope'), null)
 })
 
