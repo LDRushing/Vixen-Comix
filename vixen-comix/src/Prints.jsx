@@ -26,6 +26,26 @@ export default function Prints() {
       title: "Mabb and Little Amanda",
       description: "A piece I made for my workplace's art show in 2023, with my Faerie Queen Mabb and our little heroine.",
       image: "https://64.media.tumblr.com/cc40dec319046be277b014e94f1a5eb5/157c0b11a5a0e3b2-d3/s1280x1920/909d13545bc83c7da6ef8698a2e9d5a289b736ea.jpg"
+    },
+    {
+      title: "Fire and Water", 
+      description: "A bold attempt at a piece that relies less on linework, and more on shading and color choices. I'd been meaning to make a sweet piece with Vera and Sal for a long time anyway; nothing like the juxtaposition of fire and water.",
+      image: "https://64.media.tumblr.com/9661f8f3756dbfa92d5c98ca6f24ccd5/e38e1ca76254da69-4a/s1280x1920/f221579b7dc1ad607946f6c0f10f820d63741eb1.jpg"
+    },
+    {
+      title: "Springtime",
+      description: "A Spring-themed piece I made in 2022, featuring Lili!",
+      image: "https://64.media.tumblr.com/fe1f93602d46dc128be63e937551f61e/4ec6d73f443b9158-d1/s1280x1920/2cb564ceb9a3eeaa1185a52f5595336dd9d6938f.jpg"
+    },
+    {
+      title: "Aloysius Looking Over a Law",
+      description: "When Al isn't targeting innocents and causing trouble, he's sometimes found in his big, comfy chair reviewing potential laws, complete with a jar of sweets (of course!).",
+      image: "https://64.media.tumblr.com/d8eee1f1ffed6305e77d5ee4bb549d9f/77c10aefd671675e-de/s1280x1920/61d01e73ffdcfc0ae2dd031bc5f0b4834d243974.jpg"
+    },
+    {
+      title: "Dawn of March",
+      description: "It is March 1st. The little maiden surveys the Isle of Dargan and beholds a glorious sunrise. Truly Spring is right around the corner.",
+      image: "https://64.media.tumblr.com/4dd18b51ccd75a579567a8bb6f1ab56c/58c585024df93792-2f/s500x750/dd9916b10d7dd5c13ca466496dfeb29751d2df24.jpg"
     }
   ];
   const isComingSoon = prints.length === 0;
