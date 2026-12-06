@@ -13,18 +13,16 @@ export default function Bio() {
         </div>
         <div className="bio-text">
           <p className="indented-paragraph">
-            Vixen Comix is a small comics handle started by art hobbyist, Lucy Rushing. 
-            Currently working out of Dallas, TX, Lucy creates comics inspired by 
-            classic Disney, Don Bluth, and her Christian upbringing. Her work often 
-            explores themes of faith and perseverance through a mystical, hand-drawn lens.
+            Hi! Lucy Rushing, here! I'm an art hobbyist coming out of Dallas TX, and in 2018, I came up with Vixen Comix, 
+            a small comics handle that tells stories about purpose, hope, faith, and mystery. 
+            I love creating stories inspired by the artistry coming from fellow creatives at Disney, Don Bluth, Laika Studios, and more.
           </p>
           <p className="indented-paragraph">
-            Beyond the drawing board, Lucy finds joy in the simple things. Her favorite 
-            things in life are her faith, her family, and the whimsical world of 
-            Winnie the Pooh. Whether she's exploring the trails of Texas or planning 
-            the next chapter of the Vixen-verse, she aims to bring a touch of classic animation 
-            magic to the modern webcomic scene.
+            Beyond the drawing board, my favorite things in life are cool colors, Winnie the Pooh, and my Catholic faith. 
+            When I'm not drawing and painting webcomics, I'm analyzing data, getting toned at the gym, designing websites, 
+            and learning the ins and outs of animation for my own future projects. Please enjoy yourself and stay gold! 
           </p>
+          <p><i>- Lucy</i></p>
         </div>
       </div>
     </div>
