@@ -5,8 +5,8 @@ export default function Film() {
       <h3 className="film-header">The Vale of Wales is getting animated!</h3>
       <p className="indented-paragraph">
         On August 19th, 2019, The Vale of Wales was firstly posted on <a href="https://vowcomic.tumblr.com" target="_blank" rel="noreferrer">vowcomic.tumblr.com</a>, 
-        starting a journey still ongoing at 7 years and counting. Despite a small audience, 
-        one of my big dreams is to turn Amanda, Lili, Sal, and Vera into hand-drawn human-animated characters!
+        starting a journey still ongoing at 7 years and counting. For years now,
+        one of my big dreams has been to turn Amanda, Lili, Sal, and Vera into hand-drawn human-animated characters!
       </p>
       <p className="indented-paragraph">
         With a budget goal of $80,000 for cast, crew, and other necessities, I, as the runner of Vixen Comix,
