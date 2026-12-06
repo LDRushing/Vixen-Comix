@@ -12,6 +12,7 @@ import ComicTOC from "./ComicTOC";
 import Prints from "./Prints";
 import Film from "./Film";
 import Vixenverse from "./Vixenverse";
+import ChapterPages from "./ChapterPages";
 import Contact from "./Contact";
 import Privacy from "./Privacy";
 import Reader from "./pages/Reader";
@@ -67,6 +68,7 @@ function App() {
               <Route path="/bio" element={<Bio />} />
               <Route path="/comics" element={<Comics />} />
               <Route path="/comics/:slug" element={<ComicTOC />} />
+              <Route path="/comics/:slug/:chapterSlug" element={<ChapterPages />} />
               <Route path="/login" element={<Login mode="login" />} />
               <Route path="/register" element={<Login mode="register" />} />
               <Route path="/reset-password" element={<ResetPassword />} />

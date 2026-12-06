@@ -59,7 +59,7 @@ export default function ComicTOC() {
               return (
                 <div key={chapter.slug} className="toc-item">
                   {path ? (
-                    <Link to={path} className="hub-link">{chapter.title}</Link>
+                    <Link to={`/comics/${comic.slug}/${chapter.slug}`} className="hub-link">{chapter.title}</Link>
                   ) : (
                     <span className="toc-soon">{chapter.title} <span className="toc-soon-note">(Coming Soon)</span></span>
                   )}
