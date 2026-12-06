@@ -24,7 +24,7 @@ export default function Prints() {
     },
     {
       title: "Mabb and Little Amanda",
-      description: "A piece I made my workplace's art show in 2023, with my Faerie Queen Mabb and our little heroine.",
+      description: "A piece I made for my workplace's art show in 2023, with my Faerie Queen Mabb and our little heroine.",
       image: "https://64.media.tumblr.com/cc40dec319046be277b014e94f1a5eb5/157c0b11a5a0e3b2-d3/s1280x1920/909d13545bc83c7da6ef8698a2e9d5a289b736ea.jpg"
     }
   ];
