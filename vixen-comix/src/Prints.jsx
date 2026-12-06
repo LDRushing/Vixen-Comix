@@ -46,6 +46,11 @@ export default function Prints() {
       title: "Dawn of March",
       description: "It is March 1st. The little maiden surveys the Isle of Dargan and beholds a glorious sunrise. Truly Spring is right around the corner.",
       image: "https://64.media.tumblr.com/4dd18b51ccd75a579567a8bb6f1ab56c/58c585024df93792-2f/s500x750/dd9916b10d7dd5c13ca466496dfeb29751d2df24.jpg"
+    },
+    {
+      title: "The Eucharist",
+      description: "I usually don't share my therapy art, but this is a piece I'm particularly proud of: A depiction of The Lord's Supper, also known as 'Communion', 'The Eucharist', and 'The Last Supper'.",
+      image: "https://64.media.tumblr.com/a9c709dfb7c9c19d0dcce3045d363849/5109e5ba7b19623a-f5/s2048x3072/2bcf6b7fd50b7124b124f96f69e8041ce989308f.jpg"
     }
   ];
   const isComingSoon = prints.length === 0;
