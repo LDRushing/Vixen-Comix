@@ -15,6 +15,9 @@ export default function Home() {
       <img src="/vixencomix 2026Shading.jpg" alt="Vixen Comix Print" className="home-main-image" />
       <div className="home-hero">
         <h2>Your home for webcomics, prints, and animation updates!</h2>
+        <p className="home-verse-link">
+          New here? <Link to="/vixenverse" className="hub-link">Explore the Vixen-Verse</Link>
+        </p>
       </div>
       {strip.length > 0 && (
         <section className="home-comics home-continue" aria-labelledby="home-continue-heading">

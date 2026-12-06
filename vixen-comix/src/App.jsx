@@ -11,6 +11,7 @@ import Comics from "./Comics";
 import ComicTOC from "./ComicTOC";
 import Prints from "./Prints";
 import Film from "./Film";
+import Vixenverse from "./Vixenverse";
 import Contact from "./Contact";
 import Privacy from "./Privacy";
 import Reader from "./pages/Reader";
@@ -50,6 +51,7 @@ function App() {
                 <Link to="/" className="nav-button">Home</Link>
                 <Link to="/bio" className="nav-button">Bio</Link>
                 <Link to="/comics" className="nav-button">Comics</Link>
+                <Link to="/vixenverse" className="nav-button">Vixen-Verse</Link>
                 <Link to="/prints" className="nav-button">Prints</Link>
                 <Link to="/film" className="nav-button">Film</Link>
                 <Link to="/contact" className="nav-button">Contact</Link>
@@ -73,6 +75,7 @@ function App() {
               <Route path="/:comicSlug/:chapterSlug/:pageSlug" element={<Reader />} />
               <Route path="/prints" element={<Prints />} />
               <Route path="/film" element={<Film />} />
+              <Route path="/vixenverse" element={<Vixenverse />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="*" element={<Navigate to="/" />} />

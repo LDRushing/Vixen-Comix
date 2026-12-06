@@ -601,6 +601,21 @@ button.hub-btn {
   color: #006b40;
 }
 
+/* ---- Vixen-Verse page and the Home page link to it ---- */
+.verse-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+  text-indent: 0;
+}
+.home-verse-link {
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+}
+
 /* ---- Removing saved spots and history ---- */
 .continue-actions,
 .recent-actions {
