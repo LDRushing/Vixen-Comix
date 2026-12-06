@@ -10,9 +10,9 @@ export default function Film() {
       </p>
       <p className="indented-paragraph">
         With a budget goal of $80,000 for cast, crew, and other necessities, I, as the runner of Vixen Comix,
-        will share updates and sneak peeks as we bring this story to life. Stay tuned for more 
+        will share updates and sneak peeks as I work to bring this story to life. Stay tuned for more 
         information on release dates and how you can watch the animation when it's ready! 
-        I can't wait to share this new chapter of The Vale of Wales with all of you. Stay tuned! 
+        I can't wait to share this new chapter of The Vale of Wales with all of you. Thank you for sticking with me! 
         </p>
         <p><i>- Lucy</i>
       </p>
