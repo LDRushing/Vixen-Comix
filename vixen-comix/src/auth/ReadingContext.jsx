@@ -3,7 +3,15 @@ import { toast } from "react-toastify";
 import { useAuth } from "./AuthContext.jsx";
 import { useCatalog } from "../catalog/CatalogContext.jsx";
 import { supabase } from "../lib/supabaseClient.js";
-import { buildContinueList, loadReading, recordHistory, saveBookmark } from "../lib/readingData.js";
+import {
+  buildContinueList,
+  clearHistory,
+  deleteBookmark,
+  deleteHistoryEntry,
+  loadReading,
+  recordHistory,
+  saveBookmark,
+} from "../lib/readingData.js";
 
 const EMPTY_LIST = { saved: [], recent: [] };
 const NO_ROWS = [];
@@ -14,6 +22,9 @@ const ReadingContext = createContext({
   bookmarkFor: () => null,
   saveSpot: async () => false,
   recordPage: async () => false,
+  removeSpot: async () => false,
+  removeRecent: async () => false,
+  clearRecent: async () => false,
 });
 
 // Holds the signed-in reader's saved spots and history. Loaded once per login.
@@ -112,9 +123,66 @@ export function ReadingProvider({ children }) {
     [userId],
   );
 
+  // Deleting always waits for the database first, so the list never shows a spot
+  // as gone while it is still saved.
+  const removeSpot = useCallback(
+    async (comicSlug) => {
+      if (!userId || !supabase) return false;
+      try {
+        await deleteBookmark(supabase, userId, comicSlug);
+      } catch (error) {
+        console.error("Could not remove the saved spot", error);
+        toast.error("Couldn't remove that saved spot. Please try again.");
+        return false;
+      }
+      setLoaded((previous) =>
+        previous.userId !== userId
+          ? previous
+          : { ...previous, bookmarks: previous.bookmarks.filter((row) => row.comicSlug !== comicSlug) },
+      );
+      return true;
+    },
+    [userId],
+  );
+  const removeRecent = useCallback(
+    async (comicSlug, chapterSlug) => {
+      if (!userId || !supabase) return false;
+      try {
+        await deleteHistoryEntry(supabase, userId, comicSlug, chapterSlug);
+      } catch (error) {
+        console.error("Could not remove the history entry", error);
+        toast.error("Couldn't remove that entry. Please try again.");
+        return false;
+      }
+      setLoaded((previous) =>
+        previous.userId !== userId
+          ? previous
+          : {
+              ...previous,
+              history: previous.history.filter(
+                (row) => !(row.comicSlug === comicSlug && row.chapterSlug === chapterSlug),
+              ),
+            },
+      );
+      return true;
+    },
+    [userId],
+  );
+  const clearRecent = useCallback(async () => {
+    if (!userId || !supabase) return false;
+    try {
+      await clearHistory(supabase, userId);
+    } catch (error) {
+      console.error("Could not clear the reading history", error);
+      toast.error("Couldn't clear your reading history. Please try again.");
+      return false;
+    }
+    setLoaded((previous) => (previous.userId !== userId ? previous : { ...previous, history: [] }));
+    return true;
+  }, [userId]);
   const value = useMemo(
-    () => ({ status, continueList, bookmarkFor, saveSpot, recordPage }),
-    [status, continueList, bookmarkFor, saveSpot, recordPage],
+    () => ({ status, continueList, bookmarkFor, saveSpot, recordPage, removeSpot, removeRecent, clearRecent }),
+    [status, continueList, bookmarkFor, saveSpot, recordPage, removeSpot, removeRecent, clearRecent],
   );
 
   return <ReadingContext.Provider value={value}>{children}</ReadingContext.Provider>;

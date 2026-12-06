@@ -1,5 +1,6 @@
 // Saved spots and reading history, stored in Supabase tables `bookmarks` and
 // `reading_history` (see supabase/migrations/0001_reading_progress.sql).
+// Readers can delete their own rows; the database policies allow it.
 // The Supabase client is passed in so these functions also run against the
 // dev mock in unit tests. No React and no import.meta here.
 
@@ -70,6 +71,33 @@ export async function recordHistory(client, userId, spot) {
     { user_id: userId, comic_slug: spot.comicSlug, chapter_slug: spot.chapterSlug, page: spot.page },
     { onConflict: 'user_id,comic_slug,chapter_slug' },
   )
+  if (error) fail(error)
+}
+
+// Removes a reader's saved spot in one comic.
+export async function deleteBookmark(client, userId, comicSlug) {
+  if (typeof comicSlug !== 'string' || !comicSlug) throw new Error('A comic is required.')
+  const { error } = await client.from('bookmarks').delete().eq('user_id', userId).eq('comic_slug', comicSlug)
+  if (error) fail(error)
+}
+
+// Removes one chapter from a reader's reading history.
+export async function deleteHistoryEntry(client, userId, comicSlug, chapterSlug) {
+  if (typeof comicSlug !== 'string' || !comicSlug || typeof chapterSlug !== 'string' || !chapterSlug) {
+    throw new Error('A comic and a chapter are required.')
+  }
+  const { error } = await client
+    .from('reading_history')
+    .delete()
+    .eq('user_id', userId)
+    .eq('comic_slug', comicSlug)
+    .eq('chapter_slug', chapterSlug)
+  if (error) fail(error)
+}
+
+// Empties a reader's whole reading history. Saved spots are not touched.
+export async function clearHistory(client, userId) {
+  const { error } = await client.from('reading_history').delete().eq('user_id', userId)
   if (error) fail(error)
 }
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { useReading } from "../auth/ReadingContext.jsx";
@@ -12,9 +13,43 @@ function formatDate(value) {
   return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
+// A "Remove" button that asks once before it deletes. `onConfirm` returns true when
+// the delete worked (the row then disappears, so nothing more to do here) and false
+// when it failed (the question closes and the row stays).
+function RemoveButton({ label, buttonText = "Remove", question, confirmLabel, onConfirm }) {
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!asking) {
+    return (
+      <button type="button" className="hub-btn-quiet" aria-label={label} onClick={() => setAsking(true)}>
+        {buttonText}
+      </button>
+    );
+  }
+  async function confirm() {
+    setBusy(true);
+    const worked = await onConfirm();
+    if (!worked) {
+      setBusy(false);
+      setAsking(false);
+    }
+  }
+  return (
+    <span className="remove-confirm" role="group" aria-label={question}>
+      <span>{question}</span>
+      <button type="button" className="hub-btn-danger" disabled={busy} onClick={confirm}>
+        {busy ? "Removing..." : confirmLabel}
+      </button>
+      <button type="button" className="hub-btn-quiet" disabled={busy} onClick={() => setAsking(false)}>
+        Keep
+      </button>
+    </span>
+  );
+}
+
 export default function ContinueReading() {
   const { available, loading, user } = useAuth();
-  const { status, continueList } = useReading();
+  const { status, continueList, removeSpot, removeRecent, clearRecent } = useReading();
   const { status: catalogStatus } = useCatalog();
 
   if (!available) {
@@ -54,7 +89,15 @@ export default function ContinueReading() {
                   <h4 className="continue-title">{spot.comicTitle}</h4>
                   <p className="continue-where">{spot.label}</p>
                   <p className="continue-date">Saved {formatDate(spot.date)}</p>
-                  <Link to={spot.path} className="hub-btn">Continue</Link>
+                  <div className="continue-actions">
+                    <Link to={spot.path} className="hub-btn">Continue</Link>
+                    <RemoveButton
+                      label={`Remove your saved spot in ${spot.comicTitle}`}
+                      question="Remove this saved spot?"
+                      confirmLabel="Yes, remove"
+                      onConfirm={() => removeSpot(spot.comicSlug)}
+                    />
+                  </div>
                 </div>
               </li>
             ))}
@@ -63,7 +106,18 @@ export default function ContinueReading() {
       </section>
 
       <section aria-labelledby="recent-heading">
-        <h3 id="recent-heading" className="toc-heading">Recently read</h3>
+        <div className="recent-heading-row">
+          <h3 id="recent-heading" className="toc-heading">Recently read</h3>
+          {recent.length > 0 && (
+            <RemoveButton
+              label="Clear your whole Recently read list"
+              buttonText="Clear all"
+              question="Clear everything in Recently read?"
+              confirmLabel="Yes, clear it"
+              onConfirm={clearRecent}
+            />
+          )}
+        </div>
         {recent.length === 0 ? (
           <p className="continue-empty">
             Nothing here yet. Chapters you read while logged in will appear here.
@@ -77,7 +131,15 @@ export default function ContinueReading() {
                   <span className="recent-where">{spot.label}</span>
                   <span className="continue-date">{formatDate(spot.date)}</span>
                 </div>
-                <Link to={spot.path} className="hub-link">Read</Link>
+                <div className="recent-actions">
+                  <Link to={spot.path} className="hub-link">Read</Link>
+                  <RemoveButton
+                    label={`Remove ${spot.label} from Recently read`}
+                    question="Remove?"
+                    confirmLabel="Yes"
+                    onConfirm={() => removeRecent(spot.comicSlug, spot.chapterSlug)}
+                  />
+                </div>
               </li>
             ))}
           </ul>

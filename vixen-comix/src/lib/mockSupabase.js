@@ -1,7 +1,7 @@
 // Development-only stand-in for the Supabase browser client.
 // It implements only what this app calls: auth.getSession, onAuthStateChange,
 // signUp, signInWithPassword, signInWithOAuth, signOut, resetPasswordForEmail,
-// updateUser, and from(table).select / upsert / eq / order / limit.
+// updateUser, and from(table).select / upsert / delete / eq / order / limit.
 //
 // Data lives in localStorage under "vc.mock.*" (or in memory when a storage
 // object is passed in, as the unit tests do). Rows are scoped to the signed-in
@@ -186,6 +186,11 @@ export function createMockSupabase({ storage } = {}) {
       return this
     }
 
+    delete() {
+      this.op = 'delete'
+      return this
+    }
+
     upsert(payload, { onConflict } = {}) {
       this.op = 'upsert'
       this.payload = payload
@@ -220,7 +225,21 @@ export function createMockSupabase({ storage } = {}) {
       }
       const user = currentUser()
       if (!user) return { data: null, error: { message: 'permission denied for table ' + this.table } }
-      return this.op === 'upsert' ? this.runUpsert(user) : this.runSelect(user)
+      if (this.op === 'upsert') return this.runUpsert(user)
+      if (this.op === 'delete') return this.runDelete(user)
+      return this.runSelect(user)
+    }
+
+    // Row level security: a reader can only delete their own rows, and only the
+    // ones that match every .eq() filter (no filter means all of their own rows).
+    runDelete(user) {
+      const rows = read('rows.' + this.table, [])
+      const keep = rows.filter((row) => {
+        if (row.user_id !== user.id) return true
+        return !this.filters.every(([column, value]) => row[column] === value)
+      })
+      write('rows.' + this.table, keep)
+      return { data: null, error: null }
     }
 
     runSelect(user) {

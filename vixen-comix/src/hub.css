@@ -601,6 +601,71 @@ button.hub-btn {
   color: #006b40;
 }
 
+/* ---- Removing saved spots and history ---- */
+.continue-actions,
+.recent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.recent-actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+.continue-actions {
+  margin-top: 0.25rem;
+}
+.hub-btn-quiet {
+  padding: 6px 14px;
+  border: 2px solid #006b40;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #006b40;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hub-btn-quiet:hover {
+  background-color: #ffe37d;
+}
+.hub-btn-quiet:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.remove-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #7a1f1f;
+}
+.hub-btn-danger {
+  padding: 6px 14px;
+  border: 2px solid #7a1f1f;
+  border-radius: 8px;
+  background-color: #7a1f1f;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hub-btn-danger:hover {
+  background-color: #9a2a2a;
+}
+.hub-btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.recent-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
 /* Keep one or two saved spots card-sized instead of stretching across the page. */
 .home-continue .home-comic-grid {
   grid-template-columns: repeat(auto-fill, minmax(200px, 240px));
