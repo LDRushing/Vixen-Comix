@@ -58,7 +58,7 @@ export default function Prints() {
     <div className="container mx-auto p-6">
       <h2 className="text-3xl font-bold text-center mb-4">Vixen Prints Gallery</h2>
       <p className="text-center mb-10 text-gray-600 max-w-2xl mx-auto">
-        Browse the current collection of artwork from Vixen Comix. Enjoy our gallery!
+        Browse my current collection of artwork from Vixen Comix. Enjoy our gallery!
       </p>
       {isComingSoon ? (
         <div className="max-w-md mx-auto bg-white rounded-xl shadow-md p-8 text-center border-t-4 border-purple-600">
