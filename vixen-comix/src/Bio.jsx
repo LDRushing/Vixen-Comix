@@ -18,7 +18,7 @@ export default function Bio() {
             I love creating stories inspired by the artistry coming from fellow creatives at Disney, Don Bluth, Laika Studios, and more.
           </p>
           <p className="indented-paragraph">
-            Beyond the drawing board, my favorite things in life are her own faith, Winnie the Pooh, and cool colors. 
+            Beyond the drawing board, my favorite things in life are her own faith in God, Winnie the Pooh, and cool colors. 
             When I'm not drawing and painting webcomics, I'm analyzing data, getting toned at the gym, designing websites, 
             and learning the ins and outs of animation for my own future projects. Please enjoy yourself and stay gold! 
           </p>
