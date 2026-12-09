@@ -201,6 +201,27 @@ input, select {
 .vixen-social-row a {
   color: #006b40 !important;
 }
+/* Footer text links (Privacy): match the footer text, no purple "visited" colour. */
+.copyright-text a,
+.copyright-text a:visited {
+  color: #006b40;
+  text-decoration: underline;
+}
+.copyright-text a:hover,
+.copyright-text a:focus-visible {
+  color: #00277a;
+}
+/* --- RSS page --- */
+.rss-address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.rss-address input {
+  flex: 1 1 260px;
+  min-width: 0;
+}
 /* --- BIOGRAPHY PAGE STYLES --- */
 .bio-container {
   max-width: 1000px;

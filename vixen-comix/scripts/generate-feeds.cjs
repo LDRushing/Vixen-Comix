@@ -66,7 +66,7 @@ const feed = [
 ].join('\n')
 fs.writeFileSync(path.join(publicDir, 'feed.xml'), feed)
 // ---- sitemap.xml ----
-const urls = ['/', '/bio', '/comics', '/vixenverse', '/prints', '/film', '/contact', '/privacy']
+const urls = ['/', '/bio', '/comics', '/vixenverse', '/prints', '/film', '/contact', '/privacy', '/rss']
 for (const comic of catalog.comics) {
   urls.push(`/comics/${comic.slug}`)
   if (comic.status === 'coming-soon') continue

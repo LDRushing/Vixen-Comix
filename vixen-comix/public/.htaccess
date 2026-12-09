@@ -8,6 +8,10 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
+  # --- Send www.vixencomix.art to vixencomix.art ---
+  # One address for the site, so search engines do not see two copies.
+  RewriteCond %{HTTP_HOST} ^www\.vixencomix\.art$ [NC]
+  RewriteRule ^ https://vixencomix.art%{REQUEST_URI} [L,R=301]
   # --- Force HTTPS ---
   # Active since the IONOS SSL certificate went live. To undo, put a # in front of the three lines below.
   RewriteCond %{HTTPS} !=on

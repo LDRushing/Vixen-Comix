@@ -30,6 +30,7 @@ import "./hub.css";
 import { SiBluesky, SiX, SiInstagram, SiTumblr, SiKofi, SiRedbubble, SiRss } from "react-icons/si";
 import { KOFI_URL, REDBUBBLE_URL, TUMBLR_URL } from "./lib/links.js";
 import NotFound from "./pages/NotFound";
+import Rss from "./Rss";
 
 function App() {
   return (
@@ -82,6 +83,7 @@ function App() {
               <Route path="/vixenverse" element={<Vixenverse />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/rss" element={<Rss />} />
               <Route
                 path="*"
                 element={
@@ -110,7 +112,7 @@ function App() {
                 <a href={TUMBLR_URL} target="_blank" rel="noreferrer" aria-label="Tumblr"><SiTumblr size={32} /></a>
                 <a href={KOFI_URL} target="_blank" rel="noreferrer" aria-label="Ko-fi"><SiKofi size={35} /></a>
                 <a href={REDBUBBLE_URL} target="_blank" rel="noreferrer" aria-label="Redbubble shop"><SiRedbubble size={32} /></a>
-                <a href="/feed.xml" aria-label="RSS feed"><SiRss size={30} /></a>
+                <Link to="/rss" aria-label="What is RSS? How to follow new pages"><SiRss size={30} /></Link>
               </div>
               <p className="copyright-text">
                 All art and stories © 2026 Vixen Comix. Please don't repost without credit.
