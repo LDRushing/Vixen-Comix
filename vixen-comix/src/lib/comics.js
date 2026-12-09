@@ -132,6 +132,16 @@ export function getPrevNext(comic, chapterSlug, pageNum) {
   return { prev, next }
 }
 
+// The newest readable page of a comic: the last page of the last chapter that has pages.
+// Returns { chapter, pageNum, path } (pageNum is the reader's 1-based page number) or null.
+export function latestPage(comic) {
+  if (!comic || comic.status === 'coming-soon') return null
+  const readable = comic.chapters.filter((chapter) => chapter.pages.length > 0)
+  const chapter = readable[readable.length - 1]
+  if (!chapter) return null
+  const pageNum = chapter.pages.length
+  return { chapter, pageNum, path: readerPath(comic.slug, chapter.slug, pageNum) }
+}
 // Reader path of the first page of a chapter (or of the whole comic when chapterSlug is omitted).
 // Returns null when there is nothing to read, including for coming-soon comics.
 export function firstPagePath(comic, chapterSlug) {

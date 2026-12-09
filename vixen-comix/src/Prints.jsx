@@ -1,3 +1,4 @@
+import { KOFI_URL, REDBUBBLE_URL } from "./lib/links.js";
 const MISSING_IMAGE = "/placeholders/page-missing.svg";
 
 export default function Prints() {
@@ -60,6 +61,14 @@ export default function Prints() {
       <p className="text-center mb-10 text-gray-600 max-w-2xl mx-auto">
         Browse my current collection of artwork from Vixen Comix. Enjoy our gallery!
       </p>
+      <div className="shop-links">
+        <a href={REDBUBBLE_URL} target="_blank" rel="noopener noreferrer" className="hub-btn">
+          Buy prints on Redbubble
+        </a>
+        <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" className="hub-btn">
+          Support me on Ko-fi
+        </a>
+      </div>
       {isComingSoon ? (
         <div className="max-w-md mx-auto bg-white rounded-xl shadow-md p-8 text-center border-t-4 border-purple-600">
           <h3 className="text-2xl font-bold text-gray-800 mb-4">Gallery Coming Soon</h3>

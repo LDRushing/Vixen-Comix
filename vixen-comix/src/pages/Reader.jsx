@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { useReading } from "../auth/ReadingContext.jsx";
@@ -13,6 +13,7 @@ const HISTORY_DELAY_MS = 1500;
 
 export default function Reader() {
   const { comicSlug, chapterSlug, pageSlug } = useParams();
+  const navigate = useNavigate();
   const { status, catalog } = useCatalog();
 
   const comic = status === "ready" ? findComic(catalog, comicSlug) : null;
@@ -119,6 +120,22 @@ export default function Reader() {
           &larr; Table of Contents
         </Link>
         <h2 className="reader-title">{page.title}</h2>
+        <div className="reader-tools">
+          <Link to={`/comics/${comic.slug}/${chapterSlug}`} className="hub-link">
+            All pages in {page.chapter.title}
+          </Link>
+          <label className="page-jump">
+            Jump to page
+            <select
+              value={pageNum}
+              onChange={(e) => navigate(readerPath(comic.slug, chapterSlug, Number(e.target.value)))}
+            >
+              {Array.from({ length: page.totalPages }, (_, i) => (
+                <option key={i + 1} value={i + 1}>{i + 1}</option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       <div className="reader-frame">

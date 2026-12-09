@@ -7,6 +7,7 @@ import {
   firstPagePath,
   getPage,
   getPrevNext,
+  latestPage,
   normalizeCatalog,
   parsePageSlug,
   readerPath,
@@ -86,7 +87,7 @@ test('Vale of Wales has the expected chapters and page counts', () => {
   assert.equal(findChapter(vale, 'chapter-1').pages.length, 20)
   assert.equal(findChapter(vale, 'chapter-2').pages.length, 22)
   assert.equal(findChapter(vale, 'chapter-3').pages.length, 47)
-  assert.equal(findChapter(vale, 'chapter-4').pages.length, 0)
+  assert.equal(findChapter(vale, 'chapter-4').pages.length, 32)
   assert.equal(findChapter(vale, 'epilogue').pages.length, 0)
   assert.equal(vale.chapters.length, 32)
 })
@@ -99,7 +100,7 @@ test('getPage respects bounds and unknown chapters', () => {
   assert.equal(getPage(vale, 'chapter-1', 0), null)
   assert.equal(getPage(vale, 'chapter-1', 1.5), null)
   assert.equal(getPage(vale, 'chapter-99', 5), null)
-  assert.equal(getPage(vale, 'chapter-4', 1), null)
+  assert.equal(getPage(vale, 'epilogue', 1), null)
   assert.equal(getPage(vale, 'prologue', 1).path, '/vale-of-wales/prologue/page-0.jpg')
   assert.equal(getPage(vale, 'chapter-2', 6).path, '/vale-of-wales/chapter 2/ch 2 pg 5.jpg')
 })
@@ -133,7 +134,7 @@ test('getPrevNext: first page has no prev, end of chapter 2 has no next', () => 
   assert.deepEqual(getPrevNext(vale, 'chapter-1', 20).next, { chapterSlug: 'chapter-2', pageNum: 1 })
   assert.deepEqual(getPrevNext(vale, 'chapter-2', 22).next, { chapterSlug: 'chapter-3', pageNum: 1 })
   assert.deepEqual(getPrevNext(vale, 'chapter-3', 1).prev, { chapterSlug: 'chapter-2', pageNum: 22 })
-  assert.equal(getPrevNext(vale, 'chapter-3', 47).next, null)
+  assert.deepEqual(getPrevNext(vale, 'chapter-3', 47).next, { chapterSlug: 'chapter-4', pageNum: 1 })
   assert.deepEqual(getPrevNext(vale, 'chapter-3', 47).prev, { chapterSlug: 'chapter-3', pageNum: 46 })
 })
 
@@ -157,11 +158,34 @@ test('coming-soon comics have no first page; ongoing comics start at the prologu
   assert.equal(firstPagePath(findComic(catalog, 'the-war-dolls')), null)
   assert.equal(firstPagePath(vale), '/vale-of-wales/prologue/page-1')
   assert.equal(firstPagePath(vale, 'chapter-2'), '/vale-of-wales/chapter-2/page-1')
-  assert.equal(firstPagePath(vale, 'chapter-4'), null)
+  assert.equal(firstPagePath(vale, 'chapter-4'), '/vale-of-wales/chapter-4/page-1')
+  assert.equal(firstPagePath(vale, 'epilogue'), null)
   assert.equal(firstPagePath(vale, 'nope'), null)
 })
 
 test('findComic returns null for unknown slugs', () => {
   assert.equal(findComic(catalog, 'nope'), null)
   assert.equal(findComic(null, 'vale-of-wales'), null)
+})
+
+test('latestPage returns the last page of the last chapter that has pages', () => {
+  const comic = {
+    slug: 'demo',
+    status: 'ongoing',
+    chapters: [
+      { slug: 'one', title: 'One', pages: ['/a.jpg', '/b.jpg'] },
+      { slug: 'two', title: 'Two', pages: ['/c.jpg', '/d.jpg', '/e.jpg'] },
+      { slug: 'three', title: 'Three', pages: [] },
+    ],
+  }
+  const latest = latestPage(comic)
+  assert.equal(latest.chapter.slug, 'two')
+  assert.equal(latest.pageNum, 3)
+  assert.equal(latest.path, '/demo/two/page-3')
+})
+
+test('latestPage is null for coming-soon comics and comics with no pages', () => {
+  assert.equal(latestPage({ slug: 'x', status: 'coming-soon', chapters: [] }), null)
+  assert.equal(latestPage({ slug: 'x', status: 'ongoing', chapters: [{ slug: 'a', title: 'A', pages: [] }] }), null)
+  assert.equal(latestPage(null), null)
 })

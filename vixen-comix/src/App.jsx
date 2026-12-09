@@ -27,7 +27,9 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 import "./hub.css";
-import { SiBluesky, SiX, SiInstagram } from "react-icons/si";
+import { SiBluesky, SiX, SiInstagram, SiTumblr, SiKofi, SiRedbubble, SiRss } from "react-icons/si";
+import { KOFI_URL, REDBUBBLE_URL, TUMBLR_URL } from "./lib/links.js";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -80,7 +82,18 @@ function App() {
               <Route path="/vixenverse" element={<Vixenverse />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
-              <Route path="*" element={<Navigate to="/" />} />
+              <Route
+                path="*"
+                element={
+                  <NotFound
+                    message="We couldn't find that page. It may have moved, or the address may have a typo."
+                    links={[
+                      { to: "/", label: "Home" },
+                      { to: "/comics", label: "Comics" },
+                    ]}
+                  />
+                }
+              />
             </Routes>
           </main>
 
@@ -93,10 +106,17 @@ function App() {
               <div className="vixen-social-row">
                 <a href="https://bsky.app/profile/vixencomix.bsky.social" target="_blank" rel="noreferrer"><SiBluesky size={35} /></a>
                 <a href="https://twitter.com/vixencomix" target="_blank" rel="noreferrer"><SiX size={30} /></a>
-                <a href="https://instagram.com/vixencomix816" target="_blank" rel="noreferrer"><SiInstagram size={35} /></a>
+                <a href="https://instagram.com/vixencomix816" target="_blank" rel="noreferrer" aria-label="Instagram"><SiInstagram size={35} /></a>
+                <a href={TUMBLR_URL} target="_blank" rel="noreferrer" aria-label="Tumblr"><SiTumblr size={32} /></a>
+                <a href={KOFI_URL} target="_blank" rel="noreferrer" aria-label="Ko-fi"><SiKofi size={35} /></a>
+                <a href={REDBUBBLE_URL} target="_blank" rel="noreferrer" aria-label="Redbubble shop"><SiRedbubble size={32} /></a>
+                <a href="/feed.xml" aria-label="RSS feed"><SiRss size={30} /></a>
               </div>
               <p className="copyright-text">
-                © 2026 Vixen Comix · <Link to="/privacy">Privacy</Link>
+                All art and stories © 2026 Vixen Comix. Please don't repost without credit.
+              </p>
+              <p className="copyright-text">
+                <Link to="/privacy">Privacy</Link>
               </p>
             </div>
           </footer>
