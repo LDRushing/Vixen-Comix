@@ -31,10 +31,12 @@ import { SiBluesky, SiX, SiInstagram, SiTumblr, SiKofi, SiRedbubble, SiRss } fro
 import { KOFI_URL, REDBUBBLE_URL, TUMBLR_URL } from "./lib/links.js";
 import NotFound from "./pages/NotFound";
 import Rss from "./Rss";
+import Analytics from "./Analytics";
 
 function App() {
   return (
     <Router>
+      <Analytics />
       <CatalogProvider>
       <AuthProvider>
       <ReadingProvider>

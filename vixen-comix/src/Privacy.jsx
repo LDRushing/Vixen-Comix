@@ -61,6 +61,21 @@ export default function Privacy() {
           Clearing your browser data signs you out.
         </p>
 
+        <h3 className="hub-panel-title">Visitor counts</h3>
+        <p>
+          To see how many people visit and which pages they read, this site uses{" "}
+          <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer">GoatCounter</a>,
+          a privacy-friendly counter. It records the page address you visit (without anything
+          after the page name), where you came from, your browser and system type, your screen
+          width, your language, and your country, worked out from your network address. It
+          does not store your network address, does not use cookies or other browser storage,
+          does not follow you to other sites, and shares nothing with advertisers. It counts
+          visitors whether or not you have an account, and it is not linked to your account.
+          Read{" "}
+          <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter's privacy policy</a>{" "}
+          for details.
+        </p>
+
         <h3 className="hub-panel-title">The Contact form</h3>
         <p>
           The Contact form does not need an account. The name, email address and message you
