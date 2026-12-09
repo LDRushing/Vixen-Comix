@@ -67,8 +67,21 @@ input, select {
   border-radius: 4px;
 }
 /* THE SPREAD: This controls the gap between buttons */
+/* Tailwind is switched off in index.css, so the flex layout has to live here. */
 .nav-row-links {
-  gap: 5rem !important; 
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+/* Login / Register stay together in the middle of the second row. */
+.nav-row-auth {
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
 }
 
 .nav-button {
